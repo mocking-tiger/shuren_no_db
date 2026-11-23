@@ -7,6 +7,7 @@ import LoadingComponent from "@/app/components/ui/Loading";
 import { useState } from "react";
 import { WordWithChoice } from "@/types/types";
 import { useParams, useRouter } from "next/navigation";
+import { useUserProgress } from "@/hooks/use-user-progress";
 
 const WordListForExam = ({
   words,
@@ -15,7 +16,7 @@ const WordListForExam = ({
 }) => {
   const router = useRouter();
   const { grade, step } = useParams();
-
+  const { userProgress, updateUserProgress } = useUserProgress();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isCorrect, setIsCorrect] = useState({ word: "", isCorrect: false });
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
@@ -32,6 +33,41 @@ const WordListForExam = ({
   };
 
   const handleVictory = async () => {
+    if (!userProgress) return;
+    setIsButtonDisabled(false);
+    setCurrentIndex(0);
+
+    // 既に合格している場合は、勝利ページに遷移する
+    if (userProgress.currentGrade < Number(grade) ||
+      userProgress.currentGrade === Number(grade) && userProgress.exp >= Number(step)) {
+      router.push(`/dashboard/${grade}/${step}/exam/victory`);
+      return;
+    }
+
+    const isPromotion = userProgress.isPromotion;
+    if (isPromotion) {
+      console.log('case1')
+      const newProgress = {
+        ...userProgress,
+        currentGrade: userProgress.currentGrade - 1,
+        exp: 0,
+        isPromotion: false,
+        isMaster: userProgress.currentGrade - 1 === 0 ? true : false,
+      }
+      updateUserProgress(newProgress);
+    } else if (userProgress.exp === 3) {
+      console.log('case2')
+      router.push(`/dashboard/${grade}/${step}/exam/victory`);
+      return;
+    } else {
+      console.log('case3')
+      const newProgress = {
+        ...userProgress,
+        exp: userProgress.exp + 1,
+      };
+      updateUserProgress(newProgress);
+    }
+
     router.push(`/dashboard/${grade}/${step}/exam/victory`);
   };
 
@@ -59,7 +95,7 @@ const WordListForExam = ({
     }
   };
 
-  if (!words.length) return <LoadingComponent />;
+  if (!words.length || !userProgress) return <LoadingComponent />;
 
   return (
     <div className="w-[80%] h-[80%] flex justify-center items-center relative">

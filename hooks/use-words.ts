@@ -1,14 +1,15 @@
 import { Word } from "@/types/types";
 import { useEffect, useState } from "react";
 
-export const useWords = (grade: number, step?: number) => {
+export const useWords = (grade: number, step: number, isPromotion = false) => {
   const [words, setWords] = useState<Word[]>([]);
 
   useEffect(() => {
     fetchWords();
-  }, [grade, step]);
+  }, [grade, step, isPromotion]);
 
   const fetchWords = async () => {
+    console.log(step)
     const response = await fetch("/words.csv");
     const csvData = await response.text();
     const lines = csvData.split("\n");
@@ -25,7 +26,9 @@ export const useWords = (grade: number, step?: number) => {
         level: Number(level.trim()),
       };
     }).slice(1);// 一行目はヘッダーなので除外
-    setWords(step ? allWords?.slice((step - 1) * 9, step * 9) : allWords);
+    setWords(!isPromotion
+      ? allWords.slice((step - 1) * 9, step * 9)
+      : allWords);
   };
 
   return { words };

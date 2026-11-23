@@ -1,10 +1,6 @@
-// components/ExperienceProgressBar.tsx
-
 "use client";
 
 import { UserProgress } from "@/types/types";
-
-// import { UserProgress } from "@prisma/client";
 
 interface ProgressBarProps {
   userProgress: UserProgress;

@@ -14,7 +14,7 @@ const ExamPage = () => {
   const { meanings } = useMeanings();
   const { grade, step } = useParams();
   const { userProgress } = useUserProgress();
-  const { words } = useWords(Number(grade), Number(step));
+  const { words } = useWords(Number(grade), Number(step), userProgress?.isPromotion ?? false);
   const [examWords, setExamWords] = useState<WordWithChoice[]>([]);
 
   // 시험용 배열로 가공
@@ -52,7 +52,7 @@ const ExamPage = () => {
     handleSetWordsForExam();
   }, [words, meanings]);
 
-  if (!words.length) return <LoadingComponent />;
+  if (!words.length || !userProgress) return <LoadingComponent />;
 
   return (
     <div className="h-[calc(100vh-64px)] flex justify-center items-center">
