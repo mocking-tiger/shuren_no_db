@@ -32,6 +32,7 @@ const WordListForExam = ({
   };
 
   const handleVictory = async () => {
+    router.push(`/dashboard/${grade}/${step}/exam/victory`);
   };
 
   const handleClickAnswer = (choice: string) => {
