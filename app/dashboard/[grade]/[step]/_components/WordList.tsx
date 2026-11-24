@@ -5,9 +5,8 @@ import Button from "@/app/components/ui/Button";
 import Speaker from "@/app/components/ui/Speaker";
 import LoadingComponent from "@/app/components/ui/Loading";
 import { useState } from "react";
-import { Word } from "@/types/types";
-import { useParams, useRouter } from "next/navigation";
 import { useWords } from "@/hooks/use-words";
+import { useParams, useRouter } from "next/navigation";
 
 const WordList = () => {
   const router = useRouter();

@@ -26,8 +26,9 @@ export const useWords = (grade: number, step: number, isPromotion = false) => {
         level: Number(level.trim()),
       };
     }).slice(1);// 一行目はヘッダーなので除外
+    const startIndex = ((9 - grade) * 3 + (step - 1)) * 9;
     setWords(!isPromotion
-      ? allWords.slice((step - 1) * 9, step * 9)
+      ? allWords.slice(startIndex, startIndex + 9)
       : allWords);
   };
 
