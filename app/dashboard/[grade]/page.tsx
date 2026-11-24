@@ -33,7 +33,7 @@ const DashboardGradePage = () => {
                   第{index + 1}歩
                 </h1>
                 {(userProgress.currentGrade < Number(grade) ||
-                  userProgress.exp >= index + 1) && (
+                  userProgress.currentGrade === Number(grade) && userProgress.exp >= index + 1) && (
                     <img
                       src={`/images/icon/sumi.svg`}
                       alt="sumi-icon"
