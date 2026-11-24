@@ -7,10 +7,12 @@ import LoadingComponent from "@/app/components/ui/Loading";
 import { useState } from "react";
 import { Word } from "@/types/types";
 import { useParams, useRouter } from "next/navigation";
+import { useWords } from "@/hooks/use-words";
 
-const WordList = ({ words }: { words: Word[] }) => {
+const WordList = () => {
   const router = useRouter();
   const { grade, step } = useParams();
+  const { words } = useWords(Number(grade), Number(step));
   const [isToggled, setIsToggled] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
