@@ -10,7 +10,6 @@ export type UserProgress = {
     currentGrade: number;
     exp: number;
     isMaster: boolean;
-    isPromotion: boolean;
 }
 
 export type Word = {

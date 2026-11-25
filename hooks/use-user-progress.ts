@@ -13,7 +13,6 @@ export const useUserProgress = () => {
                 currentGrade: 9,
                 exp: 0,
                 isMaster: false,
-                isPromotion: false
             };
             setUserProgress(defaultProgress);
             localStorage.setItem("userProgress", JSON.stringify(defaultProgress));

@@ -29,7 +29,8 @@ const DashboardPage = () => {
                     grade={9 - index}
                     bg={bgConfigs[index].url}
                     positionClass={bgConfigs[index].positionClass}
-                    isLocked={9 - index < userProgress.currentGrade}
+                    // isLocked={9 - index < userProgress.currentGrade}
+                    isLocked={false}
                 />
             ))}
         </div>

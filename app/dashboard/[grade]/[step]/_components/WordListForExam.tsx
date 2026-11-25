@@ -11,8 +11,10 @@ import { useUserProgress } from "@/hooks/use-user-progress";
 
 const WordListForExam = ({
   words,
+  isPromotion
 }: {
   words: WordWithChoice[];
+  isPromotion: boolean;
 }) => {
   const router = useRouter();
   const { grade, step } = useParams();
@@ -44,23 +46,18 @@ const WordListForExam = ({
       return;
     }
 
-    const isPromotion = userProgress.isPromotion;
     if (isPromotion) {
-      console.log('case1')
       const newProgress = {
         ...userProgress,
         currentGrade: userProgress.currentGrade - 1,
         exp: 0,
-        isPromotion: false,
         isMaster: userProgress.currentGrade - 1 === 0 ? true : false,
       }
       updateUserProgress(newProgress);
     } else if (userProgress.exp === 3) {
-      console.log('case2')
       router.push(`/dashboard/${grade}/${step}/exam/victory`);
       return;
     } else {
-      console.log('case3')
       const newProgress = {
         ...userProgress,
         exp: userProgress.exp + 1,
