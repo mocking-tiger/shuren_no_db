@@ -2,11 +2,13 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import Button from "@/app/components/ui/Button";
 import LoadingComponent from "@/app/components/ui/Loading";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useUserProgress } from "@/hooks/use-user-progress";
 
 const DashboardGradePage = () => {
+  const router = useRouter();
   const { grade } = useParams();
   const { userProgress } = useUserProgress();
 
@@ -44,6 +46,14 @@ const DashboardGradePage = () => {
             </Link>
           );
         })}
+        {Number(grade) === userProgress.currentGrade && userProgress.exp === 3 && (
+          <Button
+            type="button"
+            className="bg-blue-500 hover:bg-blue-600 text-white"
+            onClick={() => { router.push(`/dashboard/${grade}/3/exam-promotion`) }}
+          >승급시험
+          </Button>
+        )}
       </div>
     </div>
   );
