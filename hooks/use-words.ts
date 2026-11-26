@@ -9,7 +9,6 @@ export const useWords = (grade: number, step: number, isPromotion = false) => {
   }, [grade, step, isPromotion]);
 
   const fetchWords = async () => {
-    console.log(step)
     const response = await fetch("/words.csv");
     const csvData = await response.text();
     const lines = csvData.split("\n");

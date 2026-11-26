@@ -24,9 +24,11 @@ const VictoryPage = () => {
     <div className="flex flex-col justify-center items-center h-[calc(100vh-64px)]">
       <h1 className="text-[120px] md:text-[160px] font-bold font-yuji">勝利</h1>
       <div className="flex gap-4">
-        {userProgress.exp !== 3 && (
+        {sessionStorage.getItem("isPromotion") === "false" && (
           <Link
-            href={`/dashboard/${grade}/${Number(step) + 1}`}
+            href={Number(step) === 3
+              ? `/dashboard/${Number(grade) - 1}/1`
+              : `/dashboard/${grade}/${Number(step) + 1}`}
           >
             <Button type="button" className="w-20! bg-white text-black!">
               다음단계
@@ -39,11 +41,11 @@ const VictoryPage = () => {
           </Button>
         </Link>
       </div>
-      <ProgressBar
+      {userProgress.exp !== 0 && <ProgressBar
         userProgress={userProgress}
         isPlayAnimation={true}
-      />
-      {userProgress.exp === 0 && (
+      />}
+      {sessionStorage.getItem("isPromotion") === "true" && (
         <>
           <h2 className="mt-4 text-2xl md:text-4xl font-bold">
             승급을 축하합니다!

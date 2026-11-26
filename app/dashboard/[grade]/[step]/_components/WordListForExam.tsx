@@ -4,7 +4,7 @@
 import Button from "@/app/components/ui/Button";
 import Speaker from "@/app/components/ui/Speaker";
 import LoadingComponent from "@/app/components/ui/Loading";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { WordWithChoice } from "@/types/types";
 import { useParams, useRouter } from "next/navigation";
 import { useUserProgress } from "@/hooks/use-user-progress";
@@ -23,6 +23,14 @@ const WordListForExam = ({
   const [isCorrect, setIsCorrect] = useState({ word: "", isCorrect: false });
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
 
+  useEffect(() => {
+    if (isPromotion) {
+      sessionStorage.setItem("isPromotion", "true");
+    } else {
+      sessionStorage.setItem("isPromotion", "false");
+    }
+  }, [isPromotion]);
+
   const handleIndexChange = (direction: "prev" | "next") => {
     if (currentIndex === 0 && direction === "prev") {
       return;
@@ -39,14 +47,9 @@ const WordListForExam = ({
     setIsButtonDisabled(false);
     setCurrentIndex(0);
 
-    // 既に合格している場合は、勝利ページに遷移する
-    if (userProgress.currentGrade < Number(grade) ||
-      userProgress.currentGrade === Number(grade) && userProgress.exp >= Number(step)) {
-      router.push(`/dashboard/${grade}/${step}/exam/victory`);
-      return;
-    }
 
     if (isPromotion) {
+      console.log("case1")
       const newProgress = {
         ...userProgress,
         currentGrade: userProgress.currentGrade - 1,
@@ -54,10 +57,14 @@ const WordListForExam = ({
         isMaster: userProgress.currentGrade - 1 === 0 ? true : false,
       }
       updateUserProgress(newProgress);
-    } else if (userProgress.exp === 3) {
+    } else if (userProgress.currentGrade < Number(grade) ||
+      userProgress.currentGrade === Number(grade) && userProgress.exp >= Number(step)) {
+      // 既に合格している場合は、勝利ページに遷移する
+      console.log("case2")
       router.push(`/dashboard/${grade}/${step}/exam/victory`);
       return;
     } else {
+      console.log("case3")
       const newProgress = {
         ...userProgress,
         exp: userProgress.exp + 1,
@@ -82,6 +89,7 @@ const WordListForExam = ({
         }
       }, 500);
     } else {
+      setCurrentIndex(0);
       setIsButtonDisabled(true);
       setIsCorrect({ word: choice, isCorrect: false });
       setTimeout(() => {
