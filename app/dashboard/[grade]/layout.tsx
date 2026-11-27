@@ -18,8 +18,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             alert("접근할 수 없는 단계입니다.");
         }
 
-        if (userProgress.exp < Number(step) - 1) {
-            console.log("case2")
+        if (
+            userProgress.currentGrade === Number(grade) &&
+            userProgress.exp < Number(step) - 1
+        ) {
+            console.log("case2");
             router.push(`/dashboard/${grade}`);
             alert("접근할 수 없는 단계입니다.");
         }
@@ -32,6 +35,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         }
     }, [userProgress, grade, step]);
 
+    console.log("userProgress", userProgress)
     return (
         <div>
             {children}
