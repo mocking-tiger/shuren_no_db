@@ -49,7 +49,6 @@ const WordListForExam = ({
 
 
     if (isPromotion) {
-      console.log("case1")
       const newProgress = {
         ...userProgress,
         currentGrade: userProgress.currentGrade - 1,
@@ -60,11 +59,9 @@ const WordListForExam = ({
     } else if (userProgress.currentGrade < Number(grade) ||
       userProgress.currentGrade === Number(grade) && userProgress.exp >= Number(step)) {
       // 既に合格している場合は、勝利ページに遷移する
-      console.log("case2")
       router.push(`/dashboard/${grade}/${step}/exam/victory`);
       return;
     } else {
-      console.log("case3")
       const newProgress = {
         ...userProgress,
         exp: userProgress.exp + 1,
