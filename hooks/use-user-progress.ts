@@ -1,1 +1,0 @@
-export { useUserProgress } from "@/providers/UserProgressProvider";

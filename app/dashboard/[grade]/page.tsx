@@ -4,7 +4,7 @@ import Link from "next/link";
 import Button from "@/app/components/ui/Button";
 import LoadingComponent from "@/app/components/ui/Loading";
 import { useParams, useRouter } from "next/navigation";
-import { useUserProgress } from "@/hooks/use-user-progress";
+import { useUserProgress } from "@/providers/UserProgressProvider";
 
 const DashboardGradePage = () => {
   const router = useRouter();

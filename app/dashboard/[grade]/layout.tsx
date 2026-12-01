@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { useUserProgress } from "@/hooks/use-user-progress";
+import { useUserProgress } from "@/providers/UserProgressProvider";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();
