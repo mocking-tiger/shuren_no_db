@@ -46,18 +46,19 @@ const VictoryPage = () => {
         userProgress={userProgress}
         isPlayAnimation={true}
       />}
-      {sessionStorage.getItem("isPromotion") === "true" && (
-        <>
-          <h2 className="mt-4 text-2xl md:text-4xl font-bold">
-            승급을 축하합니다!
-          </h2>
-          <h3 className="mt-2 text-xl md:text-2xl font-bold">
-            {userProgress.isMaster
-              ? "모든 단계를 클리어했고 축하하고 동사,명사편을 기대해달라는 메세지"
-              : `${grade}급 => ${Number(grade) - 1}급`}
-          </h3>
-        </>
-      )}
+      {userProgress.exp === 0 &&
+        userProgress.currentGrade === Number(grade) - 1 && (
+          <>
+            <h2 className="mt-4 text-2xl md:text-4xl font-bold">
+              승급을 축하합니다!
+            </h2>
+            <h3 className="mt-2 text-xl md:text-2xl font-bold">
+              {userProgress.isMaster
+                ? "모든 단계를 클리어했고 축하하고 동사,명사편을 기대해달라는 메세지"
+                : `${grade}급 => ${Number(grade) - 1}급`}
+            </h3>
+          </>
+        )}
       {userProgress.currentGrade === Number(grade) &&
         userProgress.exp === 3 && (
           <Button
