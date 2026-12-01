@@ -5,7 +5,8 @@ import Button from "@/app/components/ui/Button";
 import LoadingComponent from "@/app/components/ui/Loading";
 import ProgressBar from "@/app/dashboard/_components/ProgressBar";
 import { useParams, useRouter } from "next/navigation";
-import { useUserProgress } from "@/hooks/use-user-progress";
+import { useUserProgress } from "@/providers/UserProgressProvider";
+
 
 const VictoryPage = () => {
   const router = useRouter();

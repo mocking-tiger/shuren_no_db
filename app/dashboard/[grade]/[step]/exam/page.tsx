@@ -8,7 +8,7 @@ import { useParams } from "next/navigation";
 import { useWords } from "@/hooks/use-words";
 import { WordWithChoice } from "@/types/types";
 import { useMeanings } from "@/hooks/use-meanings";
-import { useUserProgress } from "@/hooks/use-user-progress";
+import { useUserProgress } from "@/providers/UserProgressProvider";
 
 const ExamPage = () => {
   const { meanings } = useMeanings();

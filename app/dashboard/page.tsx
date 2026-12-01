@@ -2,7 +2,7 @@
 
 import GradeBox from "./_components/GradeBox";
 import LoadingComponent from "../components/ui/Loading";
-import { useUserProgress } from "@/hooks/use-user-progress";
+import { useUserProgress } from "@/providers/UserProgressProvider";
 
 const bgConfigs = [
     { url: "/images/bg/sprout.jpg", positionClass: "bg-center" },
@@ -30,7 +30,6 @@ const DashboardPage = () => {
                     bg={bgConfigs[index].url}
                     positionClass={bgConfigs[index].positionClass}
                     isLocked={9 - index < userProgress.currentGrade}
-                // isLocked={false}
                 />
             ))}
         </div>

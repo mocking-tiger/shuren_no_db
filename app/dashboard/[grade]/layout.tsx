@@ -1,8 +1,8 @@
 "use client"
 
-import { useUserProgress } from "@/hooks/use-user-progress";
-import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useUserProgress } from "@/hooks/use-user-progress";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();
