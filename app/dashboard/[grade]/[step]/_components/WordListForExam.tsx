@@ -44,13 +44,13 @@ const WordListForExam = ({
   const handleVictory = async () => {
     if (!userProgress) return;
     setIsButtonDisabled(false);
-    setCurrentIndex(0);
-
 
     if (isPromotion) {
       const newProgress = {
         ...userProgress,
-        currentGrade: userProgress.currentGrade - 1,
+        currentGrade: userProgress.currentGrade === Number(grade)
+          ? Number(grade) - 1
+          : userProgress.currentGrade,
         exp: 0,
         isMaster: userProgress.currentGrade - 1 === 0 ? true : false,
       }
