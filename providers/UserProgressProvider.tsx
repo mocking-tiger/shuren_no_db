@@ -24,6 +24,7 @@ export function UserProgressProvider({ children }: { children: ReactNode }) {
         const savedProgress = localStorage.getItem("userProgress");
 
         if (savedProgress) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setUserProgress(JSON.parse(savedProgress));
             return;
         }

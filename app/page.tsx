@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Button from "./components/ui/Button";
 
 export default function Home() {
@@ -15,14 +16,14 @@ export default function Home() {
       <div
         className="w-[90%] md:w-[50%] 2xl:w-[30%] mt-5 md:mt-20 mx-auto flex flex-col items-center justify-center gap-2 md:gap-4"
       >
-        <a href="/dashboard" className="w-full">
+        <Link href="/dashboard" className="w-full">
           <Button
             type="button"
             className="w-full bg-green-500 font-bold"
           >
             시작하기
           </Button>
-        </a>
+        </Link>
       </div>
     </div>
   );

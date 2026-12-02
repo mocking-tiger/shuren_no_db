@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import Button from "@/app/components/ui/Button";
 import Speaker from "@/app/components/ui/Speaker";

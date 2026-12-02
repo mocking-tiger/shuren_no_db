@@ -30,7 +30,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             router.push(`/dashboard/`);
             alert("잘못된 접근입니다.");
         }
-    }, [userProgress, grade, step]);
+    }, [userProgress, grade, step, router]);
 
     return (
         <div>

@@ -1,10 +1,9 @@
 "use client";
 
 import Button from "@/app/components/ui/Button";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 const DefeatPage = () => {
-  const { grade, step } = useParams();
   const router = useRouter();
 
   return (
