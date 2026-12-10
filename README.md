@@ -10,3 +10,18 @@
 画面遷移図：https://www.figma.com/board/wjZ6thDw200T6OJSB03TLJ/shuren?node-id=0-1&t=fCIzZDnghByjBouv-1
 
 元レポジトリ：https://github.com/mocking-tiger/shuren
+
+---
+
+パッチノート
+
+### 1.0 -> 1.1
+
+- 昇級メッセージが毎回表示されるバグフィックス
+- テスト用単語読み込むロジック改善
+- その他デッドコード削除
+
+### 1.1 -> 1.2
+
+- 昇級テストで勝利した後、以前画面に戻ると又昇級するバグフィックス
+- lintエラー解決
