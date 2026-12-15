@@ -10,7 +10,7 @@ import { useUserProgress } from "@/providers/UserProgressProvider";
 
 const WordListForExam = ({
   words,
-  isPromotion
+  isPromotion,
 }: {
   words: WordWithChoice[];
   isPromotion: boolean;
@@ -48,15 +48,19 @@ const WordListForExam = ({
     if (isPromotion) {
       const newProgress = {
         ...userProgress,
-        currentGrade: userProgress.currentGrade === Number(grade)
-          ? Number(grade) - 1
-          : userProgress.currentGrade,
+        currentGrade:
+          userProgress.currentGrade === Number(grade)
+            ? Number(grade) - 1
+            : userProgress.currentGrade,
         exp: 0,
         isMaster: userProgress.currentGrade - 1 === 0 ? true : false,
-      }
+      };
       updateUserProgress(newProgress);
-    } else if (userProgress.currentGrade < Number(grade) ||
-      userProgress.currentGrade === Number(grade) && userProgress.exp >= Number(step)) {
+    } else if (
+      userProgress.currentGrade < Number(grade) ||
+      (userProgress.currentGrade === Number(grade) &&
+        userProgress.exp >= Number(step))
+    ) {
       // 既に合格している場合は、勝利ページに遷移する
       router.push(`/dashboard/${grade}/${step}/exam/victory`);
       return;
@@ -85,13 +89,13 @@ const WordListForExam = ({
         }
       }, 500);
     } else {
-      setCurrentIndex(0);
       setIsButtonDisabled(true);
       setIsCorrect({ word: choice, isCorrect: false });
       setTimeout(() => {
         setIsCorrect({ word: "", isCorrect: false });
         setIsButtonDisabled(false);
         router.push(`/dashboard/${grade}/${step}/exam/defeat`);
+        setCurrentIndex(0);
       }, 500);
     }
   };
@@ -125,12 +129,13 @@ const WordListForExam = ({
             <Button
               key={index}
               type="button"
-              className={`w-full text-base md:text-xl xl:text-2xl font-bold bg-white text-black! ${isCorrect.word === choice && isCorrect.isCorrect
-                ? "bg-green-500! text-white!"
-                : isCorrect.word === choice && !isCorrect.isCorrect
-                  ? "bg-red-500! text-white!"
-                  : "bg-white"
-                }`}
+              className={`w-full text-base md:text-xl xl:text-2xl font-bold bg-white text-black! ${
+                isCorrect.word === choice && isCorrect.isCorrect
+                  ? "bg-green-500! text-white!"
+                  : isCorrect.word === choice && !isCorrect.isCorrect
+                    ? "bg-red-500! text-white!"
+                    : "bg-white"
+              }`}
               onClick={() => handleClickAnswer(choice)}
               disabled={isButtonDisabled}
             >
